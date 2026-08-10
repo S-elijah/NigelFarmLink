@@ -1,13 +1,10 @@
-# Create the README.md file
-readme_content = """# NigelFarmLink
+NigelFarmLink
 
 AI-Powered Market, Weather & Crop Health Assistant for Uganda's Smallholder Farmers
 
 ---
 
-**Victoria University · GDG Project Showcase 2026**
-*AI Projects Demo Day · 15 August 2026 · Victoria University Main Campus*
-*Prepared by Elijah Senabulya (Reg No: VU-BSF-2507-1600-DAY)*
+*Nigel Farm Link by Elijah Senabulya 
 
 ## Executive Summary
 NigelFarmLink is a desktop application designed to provide smallholder farmers in Uganda with a single, offline-first hub for regional market prices, weather forecasts, crop/animal health diagnosis, and farming tips. Built to operate without consistent internet, it leverages AI (Google Gemini) only when connectivity is available, ensuring essential services remain accessible under all conditions.
@@ -20,7 +17,7 @@ NigelFarmLink is a desktop application designed to provide smallholder farmers i
 
 ### 💰 Prices
 - Regional market prices with Luganda translation.
-- 7-day trend visualization using `matplotlib`.
+- 7-day trend visualisation using `matplotlib`.
 
 ### 🌦️ Weather
 - Offline fallback to last saved forecast.
@@ -52,7 +49,7 @@ NigelFarmLink is a desktop application designed to provide smallholder farmers i
 ---
 
 ## AI Integration: Graceful Degradation
-NigelFarmLink utilizes the **Gemini 2.5 Flash** model. We follow a "graceful degradation" philosophy:
+NigelFarmLink utilises the **Gemini 2.5 Flash** model. We follow a "graceful degradation" philosophy:
 1. **No Internet?** No problem. The app relies on its local CSV database.
 2. **No API Key?** Core features remain functional.
 3. **Connected & Configured?** Unlocks advanced Vision Diagnosis and real-time AI-powered research.
