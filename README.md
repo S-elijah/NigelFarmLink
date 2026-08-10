@@ -4,7 +4,7 @@ AI-Powered Market, Weather & Crop Health Assistant for Uganda's Smallholder Farm
 
 ---
 
-*Nigel Farm Link by Elijah Senabulya 
+Nigel Farm Link by Elijah Senabulya 
 
 ## Executive Summary
 NigelFarmLink is a desktop application designed to provide smallholder farmers in Uganda with a single, offline-first hub for regional market prices, weather forecasts, crop/animal health diagnosis, and farming tips. Built to operate without consistent internet, it leverages AI (Google Gemini) only when connectivity is available, ensuring essential services remain accessible under all conditions.
