@@ -1,0 +1,561 @@
+Date,Region,Crop,Price_Ugx_Per_Kg
+2026-07-30,Central,Matooke,1850
+2026-07-31,Central,Matooke,1880
+2026-08-01,Central,Matooke,1920
+2026-08-02,Central,Matooke,1880
+2026-08-03,Central,Matooke,1850
+2026-08-04,Central,Matooke,1780
+2026-08-05,Central,Matooke,1800
+2026-07-30,Central,Beans,3630
+2026-07-31,Central,Beans,3630
+2026-08-01,Central,Beans,3550
+2026-08-02,Central,Beans,3420
+2026-08-03,Central,Beans,3400
+2026-08-04,Central,Beans,3290
+2026-08-05,Central,Beans,3400
+2026-07-30,Central,Maize,1530
+2026-07-31,Central,Maize,1540
+2026-08-01,Central,Maize,1510
+2026-08-02,Central,Maize,1520
+2026-08-03,Central,Maize,1540
+2026-08-04,Central,Maize,1500
+2026-08-05,Central,Maize,1450
+2026-07-30,Central,Coffee,10290
+2026-07-31,Central,Coffee,10010
+2026-08-01,Central,Coffee,9880
+2026-08-02,Central,Coffee,10040
+2026-08-03,Central,Coffee,10290
+2026-08-04,Central,Coffee,9900
+2026-08-05,Central,Coffee,10150
+2026-07-30,Central,Tomatoes,2210
+2026-07-31,Central,Tomatoes,2230
+2026-08-01,Central,Tomatoes,2290
+2026-08-02,Central,Tomatoes,2220
+2026-08-03,Central,Tomatoes,2150
+2026-08-04,Central,Tomatoes,2120
+2026-08-05,Central,Tomatoes,2200
+2026-07-30,Central,Soya Beans,3420
+2026-07-31,Central,Soya Beans,3430
+2026-08-01,Central,Soya Beans,3400
+2026-08-02,Central,Soya Beans,3530
+2026-08-03,Central,Soya Beans,3540
+2026-08-04,Central,Soya Beans,3610
+2026-08-05,Central,Soya Beans,3700
+2026-07-30,Central,Milk,1610
+2026-07-31,Central,Milk,1550
+2026-08-01,Central,Milk,1580
+2026-08-02,Central,Milk,1590
+2026-08-03,Central,Milk,1640
+2026-08-04,Central,Milk,1660
+2026-08-05,Central,Milk,1700
+2026-07-30,Central,Cassava,1140
+2026-07-31,Central,Cassava,1120
+2026-08-01,Central,Cassava,1090
+2026-08-02,Central,Cassava,1070
+2026-08-03,Central,Cassava,1040
+2026-08-04,Central,Cassava,1020
+2026-08-05,Central,Cassava,1000
+2026-07-30,Central,Sweet Potatoes,1170
+2026-07-31,Central,Sweet Potatoes,1210
+2026-08-01,Central,Sweet Potatoes,1190
+2026-08-02,Central,Sweet Potatoes,1160
+2026-08-03,Central,Sweet Potatoes,1150
+2026-08-04,Central,Sweet Potatoes,1140
+2026-08-05,Central,Sweet Potatoes,1150
+2026-07-30,Central,Irish Potatoes,2040
+2026-07-31,Central,Irish Potatoes,2020
+2026-08-01,Central,Irish Potatoes,1970
+2026-08-02,Central,Irish Potatoes,2010
+2026-08-03,Central,Irish Potatoes,1960
+2026-08-04,Central,Irish Potatoes,1980
+2026-08-05,Central,Irish Potatoes,2000
+2026-07-30,Central,Groundnuts,4650
+2026-07-31,Central,Groundnuts,4760
+2026-08-01,Central,Groundnuts,4890
+2026-08-02,Central,Groundnuts,4960
+2026-08-03,Central,Groundnuts,4980
+2026-08-04,Central,Groundnuts,5040
+2026-08-05,Central,Groundnuts,5250
+2026-07-30,Central,Sorghum,1840
+2026-07-31,Central,Sorghum,1910
+2026-08-01,Central,Sorghum,1870
+2026-08-02,Central,Sorghum,1840
+2026-08-03,Central,Sorghum,1810
+2026-08-04,Central,Sorghum,1740
+2026-08-05,Central,Sorghum,1700
+2026-07-30,Central,Millet,2000
+2026-07-31,Central,Millet,1990
+2026-08-01,Central,Millet,2060
+2026-08-02,Central,Millet,2040
+2026-08-03,Central,Millet,2070
+2026-08-04,Central,Millet,2040
+2026-08-05,Central,Millet,2100
+2026-07-30,Central,Rice,3900
+2026-07-31,Central,Rice,4030
+2026-08-01,Central,Rice,4060
+2026-08-02,Central,Rice,3980
+2026-08-03,Central,Rice,4000
+2026-08-04,Central,Rice,3920
+2026-08-05,Central,Rice,3850
+2026-07-30,Central,Onions,2700
+2026-07-31,Central,Onions,2610
+2026-08-01,Central,Onions,2530
+2026-08-02,Central,Onions,2530
+2026-08-03,Central,Onions,2630
+2026-08-04,Central,Onions,2570
+2026-08-05,Central,Onions,2550
+2026-07-30,Central,Cabbage,1060
+2026-07-31,Central,Cabbage,1050
+2026-08-01,Central,Cabbage,1010
+2026-08-02,Central,Cabbage,1000
+2026-08-03,Central,Cabbage,1020
+2026-08-04,Central,Cabbage,1030
+2026-08-05,Central,Cabbage,1000
+2026-07-30,Central,Sim Sim,6350
+2026-07-31,Central,Sim Sim,6460
+2026-08-01,Central,Sim Sim,6220
+2026-08-02,Central,Sim Sim,6400
+2026-08-03,Central,Sim Sim,6650
+2026-08-04,Central,Sim Sim,6670
+2026-08-05,Central,Sim Sim,6950
+2026-07-30,Central,Sunflower,2300
+2026-07-31,Central,Sunflower,2290
+2026-08-01,Central,Sunflower,2220
+2026-08-02,Central,Sunflower,2250
+2026-08-03,Central,Sunflower,2210
+2026-08-04,Central,Sunflower,2220
+2026-08-05,Central,Sunflower,2250
+2026-07-30,Central,Cotton,2840
+2026-07-31,Central,Cotton,2770
+2026-08-01,Central,Cotton,2770
+2026-08-02,Central,Cotton,2720
+2026-08-03,Central,Cotton,2800
+2026-08-04,Central,Cotton,2910
+2026-08-05,Central,Cotton,2900
+2026-07-30,Central,Tea,1350
+2026-07-31,Central,Tea,1310
+2026-08-01,Central,Tea,1320
+2026-08-02,Central,Tea,1330
+2026-08-03,Central,Tea,1310
+2026-08-04,Central,Tea,1350
+2026-08-05,Central,Tea,1400
+2026-07-30,Eastern,Matooke,1570
+2026-07-31,Eastern,Matooke,1550
+2026-08-01,Eastern,Matooke,1490
+2026-08-02,Eastern,Matooke,1490
+2026-08-03,Eastern,Matooke,1520
+2026-08-04,Eastern,Matooke,1520
+2026-08-05,Eastern,Matooke,1550
+2026-07-30,Eastern,Beans,2980
+2026-07-31,Eastern,Beans,2880
+2026-08-01,Eastern,Beans,2840
+2026-08-02,Eastern,Beans,2920
+2026-08-03,Eastern,Beans,3010
+2026-08-04,Eastern,Beans,3120
+2026-08-05,Eastern,Beans,3000
+2026-07-30,Eastern,Maize,1170
+2026-07-31,Eastern,Maize,1200
+2026-08-01,Eastern,Maize,1160
+2026-08-02,Eastern,Maize,1160
+2026-08-03,Eastern,Maize,1120
+2026-08-04,Eastern,Maize,1160
+2026-08-05,Eastern,Maize,1200
+2026-07-30,Eastern,Coffee,8950
+2026-07-31,Eastern,Coffee,9220
+2026-08-01,Eastern,Coffee,9050
+2026-08-02,Eastern,Coffee,9090
+2026-08-03,Eastern,Coffee,9070
+2026-08-04,Eastern,Coffee,8810
+2026-08-05,Eastern,Coffee,9000
+2026-07-30,Eastern,Tomatoes,2040
+2026-07-31,Eastern,Tomatoes,2010
+2026-08-01,Eastern,Tomatoes,1960
+2026-08-02,Eastern,Tomatoes,2000
+2026-08-03,Eastern,Tomatoes,2010
+2026-08-04,Eastern,Tomatoes,1960
+2026-08-05,Eastern,Tomatoes,1950
+2026-07-30,Eastern,Soya Beans,3210
+2026-07-31,Eastern,Soya Beans,3140
+2026-08-01,Eastern,Soya Beans,3050
+2026-08-02,Eastern,Soya Beans,3050
+2026-08-03,Eastern,Soya Beans,3030
+2026-08-04,Eastern,Soya Beans,3070
+2026-08-05,Eastern,Soya Beans,3200
+2026-07-30,Eastern,Milk,1550
+2026-07-31,Eastern,Milk,1570
+2026-08-01,Eastern,Milk,1520
+2026-08-02,Eastern,Milk,1490
+2026-08-03,Eastern,Milk,1460
+2026-08-04,Eastern,Milk,1470
+2026-08-05,Eastern,Milk,1450
+2026-07-30,Eastern,Cassava,900
+2026-07-31,Eastern,Cassava,910
+2026-08-01,Eastern,Cassava,890
+2026-08-02,Eastern,Cassava,860
+2026-08-03,Eastern,Cassava,890
+2026-08-04,Eastern,Cassava,920
+2026-08-05,Eastern,Cassava,900
+2026-07-30,Eastern,Sweet Potatoes,980
+2026-07-31,Eastern,Sweet Potatoes,1000
+2026-08-01,Eastern,Sweet Potatoes,1000
+2026-08-02,Eastern,Sweet Potatoes,1010
+2026-08-03,Eastern,Sweet Potatoes,1050
+2026-08-04,Eastern,Sweet Potatoes,1020
+2026-08-05,Eastern,Sweet Potatoes,1000
+2026-07-30,Eastern,Irish Potatoes,1880
+2026-07-31,Eastern,Irish Potatoes,1880
+2026-08-01,Eastern,Irish Potatoes,1870
+2026-08-02,Eastern,Irish Potatoes,1860
+2026-08-03,Eastern,Irish Potatoes,1800
+2026-08-04,Eastern,Irish Potatoes,1760
+2026-08-05,Eastern,Irish Potatoes,1800
+2026-07-30,Eastern,Groundnuts,4300
+2026-07-31,Eastern,Groundnuts,4250
+2026-08-01,Eastern,Groundnuts,4220
+2026-08-02,Eastern,Groundnuts,4090
+2026-08-03,Eastern,Groundnuts,4260
+2026-08-04,Eastern,Groundnuts,4320
+2026-08-05,Eastern,Groundnuts,4400
+2026-07-30,Eastern,Sorghum,1470
+2026-07-31,Eastern,Sorghum,1440
+2026-08-01,Eastern,Sorghum,1430
+2026-08-02,Eastern,Sorghum,1420
+2026-08-03,Eastern,Sorghum,1390
+2026-08-04,Eastern,Sorghum,1360
+2026-08-05,Eastern,Sorghum,1400
+2026-07-30,Eastern,Millet,1790
+2026-07-31,Eastern,Millet,1730
+2026-08-01,Eastern,Millet,1740
+2026-08-02,Eastern,Millet,1790
+2026-08-03,Eastern,Millet,1780
+2026-08-04,Eastern,Millet,1840
+2026-08-05,Eastern,Millet,1800
+2026-07-30,Eastern,Rice,2600
+2026-07-31,Eastern,Rice,2530
+2026-08-01,Eastern,Rice,2600
+2026-08-02,Eastern,Rice,2690
+2026-08-03,Eastern,Rice,2800
+2026-08-04,Eastern,Rice,2880
+2026-08-05,Eastern,Rice,3000
+2026-07-30,Eastern,Onions,2180
+2026-07-31,Eastern,Onions,2270
+2026-08-01,Eastern,Onions,2250
+2026-08-02,Eastern,Onions,2170
+2026-08-03,Eastern,Onions,2150
+2026-08-04,Eastern,Onions,2100
+2026-08-05,Eastern,Onions,2100
+2026-07-30,Eastern,Cabbage,800
+2026-07-31,Eastern,Cabbage,830
+2026-08-01,Eastern,Cabbage,860
+2026-08-02,Eastern,Cabbage,850
+2026-08-03,Eastern,Cabbage,850
+2026-08-04,Eastern,Cabbage,870
+2026-08-05,Eastern,Cabbage,850
+2026-07-30,Eastern,Sim Sim,5720
+2026-07-31,Eastern,Sim Sim,5760
+2026-08-01,Eastern,Sim Sim,5980
+2026-08-02,Eastern,Sim Sim,5880
+2026-08-03,Eastern,Sim Sim,5720
+2026-08-04,Eastern,Sim Sim,5820
+2026-08-05,Eastern,Sim Sim,5850
+2026-07-30,Eastern,Sunflower,1860
+2026-07-31,Eastern,Sunflower,1910
+2026-08-01,Eastern,Sunflower,1910
+2026-08-02,Eastern,Sunflower,1920
+2026-08-03,Eastern,Sunflower,1850
+2026-08-04,Eastern,Sunflower,1890
+2026-08-05,Eastern,Sunflower,1900
+2026-07-30,Eastern,Cotton,2610
+2026-07-31,Eastern,Cotton,2650
+2026-08-01,Eastern,Cotton,2670
+2026-08-02,Eastern,Cotton,2600
+2026-08-03,Eastern,Cotton,2520
+2026-08-04,Eastern,Cotton,2620
+2026-08-05,Eastern,Cotton,2550
+2026-07-30,Eastern,Tea,1170
+2026-07-31,Eastern,Tea,1180
+2026-08-01,Eastern,Tea,1190
+2026-08-02,Eastern,Tea,1170
+2026-08-03,Eastern,Tea,1210
+2026-08-04,Eastern,Tea,1170
+2026-08-05,Eastern,Tea,1150
+2026-07-30,Northern,Matooke,1410
+2026-07-31,Northern,Matooke,1430
+2026-08-01,Northern,Matooke,1400
+2026-08-02,Northern,Matooke,1450
+2026-08-03,Northern,Matooke,1450
+2026-08-04,Northern,Matooke,1460
+2026-08-05,Northern,Matooke,1450
+2026-07-30,Northern,Beans,2870
+2026-07-31,Northern,Beans,2930
+2026-08-01,Northern,Beans,2890
+2026-08-02,Northern,Beans,2840
+2026-08-03,Northern,Beans,2880
+2026-08-04,Northern,Beans,2860
+2026-08-05,Northern,Beans,2800
+2026-07-30,Northern,Maize,1210
+2026-07-31,Northern,Maize,1180
+2026-08-01,Northern,Maize,1140
+2026-08-02,Northern,Maize,1190
+2026-08-03,Northern,Maize,1240
+2026-08-04,Northern,Maize,1240
+2026-08-05,Northern,Maize,1200
+2026-07-30,Northern,Coffee,7910
+2026-07-31,Northern,Coffee,7700
+2026-08-01,Northern,Coffee,7620
+2026-08-02,Northern,Coffee,7860
+2026-08-03,Northern,Coffee,8110
+2026-08-04,Northern,Coffee,8400
+2026-08-05,Northern,Coffee,8250
+2026-07-30,Northern,Tomatoes,1590
+2026-07-31,Northern,Tomatoes,1530
+2026-08-01,Northern,Tomatoes,1550
+2026-08-02,Northern,Tomatoes,1610
+2026-08-03,Northern,Tomatoes,1620
+2026-08-04,Northern,Tomatoes,1650
+2026-08-05,Northern,Tomatoes,1700
+2026-07-30,Northern,Soya Beans,3050
+2026-07-31,Northern,Soya Beans,2960
+2026-08-01,Northern,Soya Beans,2880
+2026-08-02,Northern,Soya Beans,2980
+2026-08-03,Northern,Soya Beans,3020
+2026-08-04,Northern,Soya Beans,2970
+2026-08-05,Northern,Soya Beans,3050
+2026-07-30,Northern,Milk,1410
+2026-07-31,Northern,Milk,1380
+2026-08-01,Northern,Milk,1400
+2026-08-02,Northern,Milk,1410
+2026-08-03,Northern,Milk,1380
+2026-08-04,Northern,Milk,1390
+2026-08-05,Northern,Milk,1350
+2026-07-30,Northern,Cassava,840
+2026-07-31,Northern,Cassava,810
+2026-08-01,Northern,Cassava,830
+2026-08-02,Northern,Cassava,860
+2026-08-03,Northern,Cassava,860
+2026-08-04,Northern,Cassava,840
+2026-08-05,Northern,Cassava,850
+2026-07-30,Northern,Sweet Potatoes,960
+2026-07-31,Northern,Sweet Potatoes,940
+2026-08-01,Northern,Sweet Potatoes,950
+2026-08-02,Northern,Sweet Potatoes,970
+2026-08-03,Northern,Sweet Potatoes,930
+2026-08-04,Northern,Sweet Potatoes,910
+2026-08-05,Northern,Sweet Potatoes,900
+2026-07-30,Northern,Irish Potatoes,1640
+2026-07-31,Northern,Irish Potatoes,1690
+2026-08-01,Northern,Irish Potatoes,1630
+2026-08-02,Northern,Irish Potatoes,1570
+2026-08-03,Northern,Irish Potatoes,1560
+2026-08-04,Northern,Irish Potatoes,1570
+2026-08-05,Northern,Irish Potatoes,1600
+2026-07-30,Northern,Groundnuts,3960
+2026-07-31,Northern,Groundnuts,3850
+2026-08-01,Northern,Groundnuts,3740
+2026-08-02,Northern,Groundnuts,3760
+2026-08-03,Northern,Groundnuts,3860
+2026-08-04,Northern,Groundnuts,3870
+2026-08-05,Northern,Groundnuts,4000
+2026-07-30,Northern,Sorghum,1110
+2026-07-31,Northern,Sorghum,1080
+2026-08-01,Northern,Sorghum,1120
+2026-08-02,Northern,Sorghum,1150
+2026-08-03,Northern,Sorghum,1180
+2026-08-04,Northern,Sorghum,1220
+2026-08-05,Northern,Sorghum,1200
+2026-07-30,Northern,Millet,1540
+2026-07-31,Northern,Millet,1550
+2026-08-01,Northern,Millet,1540
+2026-08-02,Northern,Millet,1590
+2026-08-03,Northern,Millet,1630
+2026-08-04,Northern,Millet,1580
+2026-08-05,Northern,Millet,1550
+2026-07-30,Northern,Rice,2410
+2026-07-31,Northern,Rice,2490
+2026-08-01,Northern,Rice,2550
+2026-08-02,Northern,Rice,2650
+2026-08-03,Northern,Rice,2730
+2026-08-04,Northern,Rice,2830
+2026-08-05,Northern,Rice,2750
+2026-07-30,Northern,Onions,1830
+2026-07-31,Northern,Onions,1890
+2026-08-01,Northern,Onions,1940
+2026-08-02,Northern,Onions,2010
+2026-08-03,Northern,Onions,1980
+2026-08-04,Northern,Onions,2020
+2026-08-05,Northern,Onions,1950
+2026-07-30,Northern,Cabbage,750
+2026-07-31,Northern,Cabbage,770
+2026-08-01,Northern,Cabbage,790
+2026-08-02,Northern,Cabbage,770
+2026-08-03,Northern,Cabbage,790
+2026-08-04,Northern,Cabbage,780
+2026-08-05,Northern,Cabbage,800
+2026-07-30,Northern,Sim Sim,5420
+2026-07-31,Northern,Sim Sim,5300
+2026-08-01,Northern,Sim Sim,5430
+2026-08-02,Northern,Sim Sim,5350
+2026-08-03,Northern,Sim Sim,5330
+2026-08-04,Northern,Sim Sim,5470
+2026-08-05,Northern,Sim Sim,5350
+2026-07-30,Northern,Sunflower,1900
+2026-07-31,Northern,Sunflower,1870
+2026-08-01,Northern,Sunflower,1940
+2026-08-02,Northern,Sunflower,2000
+2026-08-03,Northern,Sunflower,1970
+2026-08-04,Northern,Sunflower,1920
+2026-08-05,Northern,Sunflower,1850
+2026-07-30,Northern,Cotton,2330
+2026-07-31,Northern,Cotton,2260
+2026-08-01,Northern,Cotton,2340
+2026-08-02,Northern,Cotton,2350
+2026-08-03,Northern,Cotton,2440
+2026-08-04,Northern,Cotton,2420
+2026-08-05,Northern,Cotton,2450
+2026-07-30,Northern,Tea,1110
+2026-07-31,Northern,Tea,1100
+2026-08-01,Northern,Tea,1070
+2026-08-02,Northern,Tea,1050
+2026-08-03,Northern,Tea,1090
+2026-08-04,Northern,Tea,1060
+2026-08-05,Northern,Tea,1100
+2026-07-30,Western,Matooke,1530
+2026-07-31,Western,Matooke,1540
+2026-08-01,Western,Matooke,1530
+2026-08-02,Western,Matooke,1530
+2026-08-03,Western,Matooke,1540
+2026-08-04,Western,Matooke,1520
+2026-08-05,Western,Matooke,1550
+2026-07-30,Western,Beans,2960
+2026-07-31,Western,Beans,3010
+2026-08-01,Western,Beans,3020
+2026-08-02,Western,Beans,3130
+2026-08-03,Western,Beans,3010
+2026-08-04,Western,Beans,3060
+2026-08-05,Western,Beans,3000
+2026-07-30,Western,Maize,1210
+2026-07-31,Western,Maize,1190
+2026-08-01,Western,Maize,1210
+2026-08-02,Western,Maize,1170
+2026-08-03,Western,Maize,1160
+2026-08-04,Western,Maize,1180
+2026-08-05,Western,Maize,1200
+2026-07-30,Western,Coffee,8560
+2026-07-31,Western,Coffee,8500
+2026-08-01,Western,Coffee,8370
+2026-08-02,Western,Coffee,8240
+2026-08-03,Western,Coffee,8390
+2026-08-04,Western,Coffee,8630
+2026-08-05,Western,Coffee,8500
+2026-07-30,Western,Tomatoes,1800
+2026-07-31,Western,Tomatoes,1830
+2026-08-01,Western,Tomatoes,1900
+2026-08-02,Western,Tomatoes,1890
+2026-08-03,Western,Tomatoes,1840
+2026-08-04,Western,Tomatoes,1810
+2026-08-05,Western,Tomatoes,1800
+2026-07-30,Western,Soya Beans,3130
+2026-07-31,Western,Soya Beans,3080
+2026-08-01,Western,Soya Beans,2960
+2026-08-02,Western,Soya Beans,2970
+2026-08-03,Western,Soya Beans,2920
+2026-08-04,Western,Soya Beans,2950
+2026-08-05,Western,Soya Beans,3050
+2026-07-30,Western,Milk,1370
+2026-07-31,Western,Milk,1340
+2026-08-01,Western,Milk,1330
+2026-08-02,Western,Milk,1330
+2026-08-03,Western,Milk,1350
+2026-08-04,Western,Milk,1360
+2026-08-05,Western,Milk,1350
+2026-07-30,Western,Cassava,850
+2026-07-31,Western,Cassava,850
+2026-08-01,Western,Cassava,820
+2026-08-02,Western,Cassava,800
+2026-08-03,Western,Cassava,820
+2026-08-04,Western,Cassava,850
+2026-08-05,Western,Cassava,850
+2026-07-30,Western,Sweet Potatoes,920
+2026-07-31,Western,Sweet Potatoes,900
+2026-08-01,Western,Sweet Potatoes,910
+2026-08-02,Western,Sweet Potatoes,930
+2026-08-03,Western,Sweet Potatoes,950
+2026-08-04,Western,Sweet Potatoes,940
+2026-08-05,Western,Sweet Potatoes,950
+2026-07-30,Western,Irish Potatoes,1910
+2026-07-31,Western,Irish Potatoes,1850
+2026-08-01,Western,Irish Potatoes,1900
+2026-08-02,Western,Irish Potatoes,1900
+2026-08-03,Western,Irish Potatoes,1860
+2026-08-04,Western,Irish Potatoes,1790
+2026-08-05,Western,Irish Potatoes,1750
+2026-07-30,Western,Groundnuts,4560
+2026-07-31,Western,Groundnuts,4470
+2026-08-01,Western,Groundnuts,4470
+2026-08-02,Western,Groundnuts,4540
+2026-08-03,Western,Groundnuts,4430
+2026-08-04,Western,Groundnuts,4480
+2026-08-05,Western,Groundnuts,4450
+2026-07-30,Western,Sorghum,1370
+2026-07-31,Western,Sorghum,1360
+2026-08-01,Western,Sorghum,1320
+2026-08-02,Western,Sorghum,1350
+2026-08-03,Western,Sorghum,1380
+2026-08-04,Western,Sorghum,1330
+2026-08-05,Western,Sorghum,1350
+2026-07-30,Western,Millet,1720
+2026-07-31,Western,Millet,1770
+2026-08-01,Western,Millet,1740
+2026-08-02,Western,Millet,1680
+2026-08-03,Western,Millet,1680
+2026-08-04,Western,Millet,1740
+2026-08-05,Western,Millet,1700
+2026-07-30,Western,Rice,2800
+2026-07-31,Western,Rice,2900
+2026-08-01,Western,Rice,2920
+2026-08-02,Western,Rice,3040
+2026-08-03,Western,Rice,3080
+2026-08-04,Western,Rice,3160
+2026-08-05,Western,Rice,3150
+2026-07-30,Western,Onions,1880
+2026-07-31,Western,Onions,1890
+2026-08-01,Western,Onions,1940
+2026-08-02,Western,Onions,1940
+2026-08-03,Western,Onions,1970
+2026-08-04,Western,Onions,1990
+2026-08-05,Western,Onions,2050
+2026-07-30,Western,Cabbage,770
+2026-07-31,Western,Cabbage,780
+2026-08-01,Western,Cabbage,760
+2026-08-02,Western,Cabbage,750
+2026-08-03,Western,Cabbage,750
+2026-08-04,Western,Cabbage,770
+2026-08-05,Western,Cabbage,800
+2026-07-30,Western,Sim Sim,5850
+2026-07-31,Western,Sim Sim,5750
+2026-08-01,Western,Sim Sim,5560
+2026-08-02,Western,Sim Sim,5460
+2026-08-03,Western,Sim Sim,5520
+2026-08-04,Western,Sim Sim,5530
+2026-08-05,Western,Sim Sim,5650
+2026-07-30,Western,Sunflower,1910
+2026-07-31,Western,Sunflower,1940
+2026-08-01,Western,Sunflower,1900
+2026-08-02,Western,Sunflower,1850
+2026-08-03,Western,Sunflower,1860
+2026-08-04,Western,Sunflower,1830
+2026-08-05,Western,Sunflower,1800
+2026-07-30,Western,Cotton,2580
+2026-07-31,Western,Cotton,2520
+2026-08-01,Western,Cotton,2500
+2026-08-02,Western,Cotton,2510
+2026-08-03,Western,Cotton,2490
+2026-08-04,Western,Cotton,2410
+2026-08-05,Western,Cotton,2450
+2026-07-30,Western,Tea,990
+2026-07-31,Western,Tea,1010
+2026-08-01,Western,Tea,1040
+2026-08-02,Western,Tea,1060
+2026-08-03,Western,Tea,1070
+2026-08-04,Western,Tea,1110
+2026-08-05,Western,Tea,1100
