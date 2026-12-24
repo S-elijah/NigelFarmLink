@@ -1,8 +1,0 @@
-{
-  "enable_online_weather": true,
-  "prices_url": "https://humdata.org",
-  "gemini_api_key": "AQ.Ab8RN6IikC8DSET9SkfLvINKKqCWlrBNg2O3Xlvs3Wz2pztitg",
-  "default_language": "en",
-  "request_timeout_seconds": 15,
-  "farmer_name": "Nigel Kintu"
-}
