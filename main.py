@@ -78,12 +78,14 @@ AI_TIMEOUT = 30  # seconds
 
 
 def load_config():
-    default = {"enable_online_weather": False, "prices_url": "", "gemini_api_key": "", "default_language": "en", "request_timeout_seconds": 4, "farmer_name": ""}
+    default = {"enable_online_weather": False, "prices_url": "", "default_language": "en", "request_timeout_seconds": 4, "farmer_name": ""}
     try:
         with open(os.path.join(BASE_DIR, "config.json")) as f:
             default.update(json.load(f))
     except Exception:
         pass
+    # Never use a key from JSON, including an old local copy.
+    default.pop("gemini_api_key", None)
     return default
 
 
@@ -195,7 +197,7 @@ class NigelFarmLinkApp:
         self.monitoring_df = load_csv("Monitoring.csv")
         self.price_history_df = load_csv("Price_History.csv")
 
-        self.gemini_key = self.config.get("gemini_api_key", "").strip()
+        self.gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
 
         self._build_header()
         self._build_tabs()
@@ -303,7 +305,7 @@ class NigelFarmLinkApp:
         if not self.gemini_key:
             self.dashboard_result.insert(tk.END,
                 "Note: AI photo diagnosis and online research are not active yet - add a free Gemini "
-                "API key to config.json (\"gemini_api_key\") to switch them on. \n\n")
+                "API key in the GEMINI_API_KEY environment variable to switch them on. See README.md. \n\n")
         self.dashboard_result.insert(tk.END, "Choose a region and click Refresh for a quick snapshot.")
 
     def refresh_dashboard(self):
@@ -560,7 +562,7 @@ class NigelFarmLinkApp:
             return
         if not self.gemini_key:
             self.ask_result.delete("1.0", tk.END)
-            self.ask_result.insert(tk.END, "AI Online research needs a free Gemini API key - add it to "  "config.json (\"gemini_api_key\") to enable this. See README.md.")
+            self.ask_result.insert(tk.END, "AI Online research needs a Gemini API key in the GEMINI_API_KEY environment variable. See README.md.")
             return
         self.ask_result.delete("1.0", tk.END)
         self.ask_result.insert(tk.END, "Asking Nigel's AI assistant and searching online, please wait...\n")
@@ -575,7 +577,7 @@ class NigelFarmLinkApp:
                 text += "\nSources:\n" + "\n".join(f"- {s['title']}" for s in sources[:3])
             self.ask_result.insert(tk.END, text)
         else:
-            self.ask_result.insert(tk.END, "Could not reach the AI service. Check your internet connection ", "and that config.json has a valid Gemini API key.")
+            self.ask_result.insert(tk.END, "Could not reach the AI service. Check your internet connection and the GEMINI_API_KEY environment variable.")
 
     def _build_photo_tab(self):
         frame = self.photo_tab
@@ -604,7 +606,7 @@ class NigelFarmLinkApp:
         self.photo_result = tk.Text(frame, width=52, height=15, font=FONT_TEXT, wrap="word")
         self.photo_result.grid(row=2, column=2, padx=10, pady=8, sticky="nw")
         if not self.gemini_key:
-            self.photo_result.insert(tk.END, "AI photo diagnosis needs a free Gemini API key - add it to ", "config.json (\"gemini_api_key\") to enable this. See README.md.")
+            self.photo_result.insert(tk.END, "AI photo diagnosis needs a Gemini API key in the GEMINI_API_KEY environment variable. See README.md.")
 
         save_btn = tk.Button(frame, bg=NAVY, fg=WHITE, font=FONT_LABEL, text="Save to Monitoring Log",                              command=self.save_photo_to_log)
         save_btn.grid(row=3, column=0, columnspan=3, padx=10, pady=6, sticky="w")
@@ -640,7 +642,7 @@ class NigelFarmLinkApp:
             return
         if not self.gemini_key:
             self.photo_result.delete("1.0", tk.END)
-            self.photo_result.insert(tk.END, "AI photo diagnosis needs a free Gemini API key - add it to " "config.json (\"gemini_api_key\") to enable this.")
+            self.photo_result.insert(tk.END, "AI photo diagnosis needs a Gemini API key in the GEMINI_API_KEY environment variable. See README.md.")
             return
 
         subject = self.photo_subject_var.get()
