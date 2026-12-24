@@ -1,0 +1,9 @@
+# Local configuration and secrets
+config.json
+.env
+.env.*
+*.local.json
+
+# Python cache
+__pycache__/
+*.py[cod]

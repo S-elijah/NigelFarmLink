@@ -1,0 +1,7 @@
+{
+  "enable_online_weather": true,
+  "prices_url": "https://humdata.org",
+  "default_language": "en",
+  "request_timeout_seconds": 15,
+  "farmer_name": ""
+}
