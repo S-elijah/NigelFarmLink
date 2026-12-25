@@ -58,25 +58,39 @@ NigelFarmLink utilises the **Gemini 2.5 Flash** model. We follow a "graceful deg
 
 ## Getting Started
 
-### Prerequisites
-- Python 3.x
-- [VSCodium](https://vscodium.com/) or VS Code
+### What you need
+- Windows 10 or 11 with Python 3 installed. During installation, select **Add Python to PATH** if offered.
+- Internet access to install packages. A Gemini API key is optional and only needed for the online AI features.
+- Git, or download the repository as a ZIP from **Code > Download ZIP** on GitHub and extract it. VSCodium or VS Code is optional.
 
-### Installation
-1. Clone the repository.
-2. Install the required Python packages:
+### Install and run on Windows
+1. Download and extract the repository, or clone it with Git.
+2. Open the `NigelFarmLink` folder in VSCodium or VS Code. Open a terminal in that folder. Alternatively, open Windows Terminal in the extracted folder.
+3. Install the required packages:
+   ```powershell
+   py -m pip install pandas matplotlib reportlab requests Pillow google-genai
    ```
-   pip install pandas matplotlib reportlab requests Pillow google-genai
+4. Start the app from the same folder:
+   ```powershell
+   py main.py
    ```
-   Tkinter is supplied with most standard Python installations.
-3. Optional: copy `config.example.json` to `config.json` and adjust the local, non-secret settings. `config.json` is ignored by Git and is not required when the defaults are sufficient.
+   If `py` is not recognised, check your Python installation or try `python` in its place. Tkinter is included with most standard Windows Python installations; run `py -m tkinter` to check that it opens a test window.
+5. Optional: copy `config.example.json` to `config.json` for local, non-secret settings. The app can use its defaults without this file. Never put an API key in either file.
 
-### Gemini API key (optional)
-AI research and photo diagnosis require an internet connection and a Gemini API key. Obtain your own key through Google AI Studio, and never commit it, paste it into an issue, or add it to `config.json`. Any key previously stored in a public repository must be treated as exposed and revoked by its owner; removing it from the latest revision or history does not revoke it.
+### Set up your Gemini API key (optional)
+The app works without a Gemini key, but online AI research and photo analysis require your own key and an internet connection.
 
-On Windows, add a **user environment variable** named `GEMINI_API_KEY` with your key as its value in Windows Environment Variables. Close and reopen VS Code or VSCodium so the app receives the updated variable. The app reads the variable on startup and deliberately ignores keys in old JSON files. If it is absent, the AI features are disabled and the offline features remain available. Environment variables reduce accidental commits but are not encrypted secret storage and may be accessible to other processes on your computer.
+1. Sign in to [Google AI Studio](https://aistudio.google.com/api-keys), create or select your own key, and copy it privately. Usage may be subject to quotas or charges under your account's terms.
+2. In Windows Search, open **Edit environment variables for your account**.
+3. Under **User variables**, click **New**. If `GEMINI_API_KEY` already exists, select it and click **Edit** instead.
+4. Set the variable name to `GEMINI_API_KEY` and paste your key into the variable value. Click **OK** to save and close the dialogs.
+5. Close and reopen VSCodium, VS Code, or any terminal that will launch the app. Then restart NigelFarmLink: it reads the variable at startup.
+6. To check the connection, go to the Farm Health area, enter a non-sensitive question and choose **Ask AI Online**. Approve the prompt only if you want to send the question to Google. A response shows that the online request worked; the output is informational and is not a diagnosis.
 
-Photos submitted for AI analysis are sent to Google. Only submit images you have permission to share, and avoid sensitive personal information. Gemini access and usage may be subject to quotas or charges under your account's terms.
+If the app still reports that a key is needed, check the variable name for typos and restart the editor or terminal before starting the app again. If the online request fails, check your internet connection, key status, available quota and API access. Do not share the key when asking for help.
 
-Do not add local config files, `.env` files, or credentials to Git. The ignore rules do not erase secrets already committed in Git history, forks, or copies; rotate or revoke exposed credentials separately and review history before distributing the project.
-
+### Privacy and security
+- Never commit a key, paste it into an issue or chat, or add it to `config.json`. The app ignores keys in old JSON files. If there is no environment variable, AI features are disabled and offline features remain available.
+- Environment variables help prevent accidental commits, but they are not encrypted secret storage and may be accessible to other processes on your computer. Each user should provide their own key; keys embedded in distributed desktop apps cannot be kept secret.
+- Questions sent through **Ask AI Online** and photos submitted for AI analysis are sent to Google. Only share images you have permission to use, and avoid sensitive personal information. AI output is not a substitute for advice from a qualified agricultural or veterinary professional.
+- Do not add local config files, `.env` files, or credentials to Git. Ignore rules do not erase secrets already committed in Git history, forks, or copies. Any key previously stored in a public repository must be treated as exposed and revoked by its owner; removing it from the latest revision or history does not revoke it.
