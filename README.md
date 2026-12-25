@@ -1,36 +1,19 @@
-NigelFarmLink
+# NigelFarmLink
 
-AI-Powered Market, Weather & Crop Health Assistant for Uganda's Smallholder Farmers
+**An offline-first farming information hub for Uganda’s smallholder farmers.**
 
----
+Built by Elijah Senabulya, NigelFarmLink brings market prices, weather information, farm health references and practical tools together in one desktop application. It is designed for settings where internet access may be unreliable: users can work with locally stored information, while optional online features add live weather and Gemini-powered research when a connection is available.
 
-Nigel Farm Link by Elijah Senabulya 
+## What the project does
 
-## Executive Summary
-NigelFarmLink is a desktop application designed to provide smallholder farmers in Uganda with a single, offline-first hub for regional market prices, weather forecasts, crop/animal health diagnosis, and farming tips. Built to operate without consistent internet, it leverages AI (Google Gemini) only when connectivity is available, ensuring essential services remain accessible under all conditions.
+- **Market prices:** Browse saved regional crop prices in UGX, with Luganda crop names and historical trend charts where data is available.
+- **Weather:** View regional forecasts and farming tips. The app can request live weather and fall back to saved information when an update is unavailable.
+- **Farm health:** Search local crop and livestock references offline. The search matches terms in the reference data; it does not diagnose a problem.
+- **Optional AI tools:** Ask a farming question online or submit a photo for Gemini analysis. These features require internet access and your own Gemini API key; submitted questions and photos are sent to Google.
+- **Reports and records:** View a regional dashboard, generate a PDF report, and keep a monitoring log.
+- **Farmer Talk:** Record and view regional community messages stored in local files. This is not a live online messaging service.
 
-## Key Features
-
-### 📊 Dashboard
-- One-glance regional snapshot.
-- One-click "Generate PDF Report" (combining weather, prices, trends, and monitoring logs).
-
-### 💰 Prices
-- Regional market prices with Luganda translation.
-- 7-day trend visualisation using `matplotlib`.
-
-### 🌦️ Weather
-- Offline fallback to last saved forecast.
-- Live updates via Open-Meteo API when connected.
-- Rule-based farming tips (no AI needed).
-
-### 🌿 Crop & Animal Health
-- **Ask Nigel:** Local database search for crop/animal issues.
-- **AI Diagnosis:** Vision-based diagnosis via Gemini API (grounded in local data).
-- **Monitoring Log:** Track observations per region.
-
-### 👥 Farmer Talk
-- Regional community message board (File-based implementation).
+> **Important:** Saved prices and forecasts may be outdated. Farm health information and AI output are informational, not a diagnosis or a replacement for advice from a qualified agricultural or veterinary professional. The photo feature needs further safety review.
 
 ---
 
@@ -43,16 +26,14 @@ NigelFarmLink is a desktop application designed to provide smallholder farmers i
 | **Data Handling** | `pandas` | CSV data processing |
 | **Charts** | `matplotlib` | Price trend visualization |
 | **Reporting** | `reportlab` | PDF farm report generation |
-| **Vision/AI** | Gemini API | Photo diagnosis & research |
+| **Vision/AI** | Gemini API | Optional photo analysis and online research |
 | **Weather** | Open-Meteo API | Live forecast data |
 
 ---
 
-## AI Integration: Graceful Degradation
-NigelFarmLink utilises the **Gemini 2.5 Flash** model. We follow a "graceful degradation" philosophy:
-1. **No Internet?** No problem. The app relies on its local CSV database.
-2. **No API Key?** Core features remain functional.
-3. **Connected & Configured?** Unlocks advanced Vision Diagnosis and real-time AI-powered research.
+## Offline access and optional AI
+
+NigelFarmLink uses local CSV data for its core lookups. Without a Gemini API key, the local features remain available and the AI features are disabled. With an internet connection and your own key, you can choose to use Gemini for online questions and photo analysis. Live weather also needs a connection; otherwise the app falls back to saved data when available.
 
 ---
 
