@@ -22,6 +22,7 @@ Run this file directly in VSCodium with the Run button - no terminal needed.
 
 import os
 import json
+import re
 import urllib.request
 from datetime import date, datetime
 
@@ -171,6 +172,34 @@ def search_issues(df, subject_col, subject, query):
     return [r for s, r in scored if s == top][:3]
 
 
+# Offline text matching across crop and livestock reference tables. Not diagnosis.
+_HEALTH_STOP = {"a", "an", "and", "are", "as", "at", "for", "from", "has", "have", "in", "is", "it", "its", "my", "of", "on", "or", "some", "the", "their", "these", "they", "to", "was", "were", "what", "which", "with", "i", "see", "there", "this", "crop", "crops", "animal", "animals", "bird", "birds"}
+_HEALTH_WORDS = {"leaves":"leaf", "yellowing":"yellow", "yellowish":"yellow", "streaks":"streak", "spots":"spot", "holes":"hole", "dropping":"droppings", "diarrhea":"diarrhoea", "death":"deaths", "blister":"blisters", "blood":"bloody"}
+_HEALTH_NEGATIONS = {"no", "not", "without", "never", "none"}
+def _health_tokens(text):
+    words = re.findall(r"[a-z0-9]+", str(text).lower())
+    return {_HEALTH_WORDS.get(w, w) for w in words if len(w) > 1 and w not in _HEALTH_STOP}
+
+def search_health_references(df, subject_col, subject, query):
+    if df is None or not {subject_col, "Issue", "Symptom"}.issubset(df.columns):
+        return {"status":"data_error", "matches":[]}
+    if not subject or subject not in set(df[subject_col].dropna()):
+        return {"status":"choose_subject", "matches":[]}
+    text = (query or "").lower()
+    if set(re.findall(r"[a-z0-9]+", text)) & _HEALTH_NEGATIONS or re.search(r"\b(?:isn|aren|doesn|don|hasn|haven|wasn|weren)['’]t\b", text):
+        return {"status":"negated", "matches":[]}
+    terms = _health_tokens(text) - _health_tokens(subject)
+    if not terms:
+        return {"status":"need_symptom", "matches":[]}
+    ranked=[]
+    for row in df[df[subject_col] == subject].itertuples(index=False):
+        matched = terms & _health_tokens(f"{row.Issue} {row.Symptom}")
+        if matched:
+            ranked.append((row, sorted(matched), sorted(terms-matched)))
+    ranked.sort(key=lambda item: -len(item[1]))
+    return {"status":"ok" if ranked else "no_match", "matches":ranked[:3]}
+
+
 def append_row(df, row_dict):
     return pd.concat([df, pd.DataFrame([row_dict])], ignore_index=True) if df is not None else pd.DataFrame([row_dict])
 
@@ -180,6 +209,7 @@ class NigelFarmLinkApp:
         self.root = root
         self.config = load_config()
         self.translations = load_translations()
+        self.translations.setdefault("en", {})["tab_farm_health"] = "Farm Health"
         self.lang = self.config.get("default_language", "en")
         self.i18n_registry = []
         self.photo_path = None
@@ -262,13 +292,12 @@ class NigelFarmLinkApp:
         self.prices_tab = tk.Frame(self.notebook, bg=LIGHT_BLUE)
         self.weather_tab = tk.Frame(self.notebook, bg=LIGHT_BLUE)
         self.crop_health_tab = tk.Frame(self.notebook, bg=LIGHT_BLUE)
-        self.animals_tab = tk.Frame(self.notebook, bg=LIGHT_BLUE)
         self.talk_tab = tk.Frame(self.notebook, bg=LIGHT_BLUE)
 
         for i, (frame, key) in enumerate([
             (self.dashboard_tab, "tab_dashboard"), (self.prices_tab, "tab_prices"),
-            (self.weather_tab, "tab_weather"), (self.crop_health_tab, "tab_crop_health"),
-            (self.animals_tab, "tab_animals"), (self.talk_tab, "tab_talk"),
+            (self.weather_tab, "tab_weather"), (self.crop_health_tab, "tab_farm_health"),
+            (self.talk_tab, "tab_talk"),
         ]):
             self.notebook.add(frame, text=key)
             self.reg_tab(self.notebook, i, key)
@@ -277,7 +306,6 @@ class NigelFarmLinkApp:
         self._build_prices_tab()
         self._build_weather_tab()
         self._build_crop_health_tab()
-        self._build_animals_tab()
         self._build_talk_tab()
 
     def _build_dashboard_tab(self):
@@ -511,73 +539,81 @@ class NigelFarmLinkApp:
 
     def _build_ask_tab(self):
         frame = self.ask_tab
-        crops = sorted(self.diseases_df["Crop"].unique()) if self.diseases_df is not None else []
-        lbl1 = tk.Label(frame, bg=LIGHT_BLUE, font=FONT_LABEL); self.reg_label(lbl1, "label_crop")
-        lbl1.grid(row=0, column=0, padx=10, pady=6, sticky="e")
-        self.ask_crop_var = tk.StringVar()
-        ttk.Combobox(frame, textvariable=self.ask_crop_var, values=crops, state="readonly").grid(row=0, column=1, padx=10, pady=6, sticky="w")
-        lbl2 = tk.Label(frame, bg=LIGHT_BLUE, font=FONT_LABEL); self.reg_label(lbl2, "label_question")
-        lbl2.grid(row=1, column=0, padx=10, pady=6, sticky="e")
+        tk.Label(frame, text="Choose category:", bg=LIGHT_BLUE, font=FONT_LABEL).grid(row=0, column=0, padx=10, pady=6, sticky="e")
+        self.health_type_var = tk.StringVar(value="Crops")
+        kind = ttk.Combobox(frame, textvariable=self.health_type_var, values=["Crops", "Livestock"], state="readonly", width=18)
+        kind.grid(row=0, column=1, padx=10, pady=6, sticky="w")
+        kind.bind("<<ComboboxSelected>>", self._change_health_type)
+        tk.Label(frame, text="Crop or animal:", bg=LIGHT_BLUE, font=FONT_LABEL).grid(row=1, column=0, padx=10, pady=6, sticky="e")
+        self.health_subject_var = tk.StringVar()
+        self.health_subject_box = ttk.Combobox(frame, textvariable=self.health_subject_var, state="readonly", width=18)
+        self.health_subject_box.grid(row=1, column=1, padx=10, pady=6, sticky="w")
+        self._change_health_type()
+        lbl = tk.Label(frame, bg=LIGHT_BLUE, font=FONT_LABEL); self.reg_label(lbl, "label_question")
+        lbl.grid(row=2, column=0, padx=10, pady=6, sticky="e")
         self.question_var = tk.StringVar()
-        tk.Entry(frame, textvariable=self.question_var, width=42, font=FONT_LABEL).grid(row=1, column=1, padx=10, pady=6, sticky="w")
+        tk.Entry(frame, textvariable=self.question_var, width=42, font=FONT_LABEL).grid(row=2, column=1, padx=10, pady=6, sticky="w")
+        btn = tk.Button(frame, bg=NAVY, fg=WHITE, font=FONT_LABEL, command=self.ask_nigel_local)
+        self.reg_label(btn, "btn_search"); btn.grid(row=1, column=2, padx=6)
+        tk.Button(frame, bg="#B5121B", fg=WHITE, font=FONT_LABEL, text="Ask AI Online", command=self.ask_nigel_ai).grid(row=2, column=2, padx=6)
+        tk.Label(frame, text="Offline lookup only compares words in the local references. It does not diagnose. AI, photo and monitoring features are separate; photo analysis needs further safety review.", bg=LIGHT_BLUE, fg=GREY, font=FONT_SMALL, wraplength=650, justify="left").grid(row=3, column=0, columnspan=3, padx=10, sticky="w")
+        self.ask_result = tk.Text(frame, width=86, height=13, font=FONT_TEXT, wrap="word")
+        self.ask_result.grid(row=4, column=0, columnspan=3, padx=10, pady=6)
 
-        ask_btn = tk.Button(frame, bg=NAVY, fg=WHITE, font=FONT_LABEL, command=self.ask_nigel_local)
-        self.reg_label(ask_btn, "btn_ask")
-        ask_btn.grid(row=0, column=2, padx=6)
-        ai_btn = tk.Button(frame, bg="#B5121B", fg=WHITE, font=FONT_LABEL, text="Ask AI Online", command=self.ask_nigel_ai)
-        ai_btn.grid(row=1, column=2, padx=6)
-
-        note = ("Covers 20 crops grown across Uganda: try 'maize worms', 'coffee leaves yellow', "
-                "or 'tomatoes rotting'. \"Ask AI Online\" searches the web for anything not in our local list "
-                "(needs a Gemini API key).")
-        tk.Label(frame, text=note, bg=LIGHT_BLUE, fg=GREY, font=FONT_SMALL, wraplength=620, justify="left").grid(
-            row=2, column=0, columnspan=3, padx=10, sticky="w")
-        self.ask_result = tk.Text(frame, width=86, height=14, font=FONT_TEXT, wrap="word")
-        self.ask_result.grid(row=3, column=0, columnspan=3, padx=10, pady=6)
+    def _change_health_type(self, event=None):
+        kind = self.health_type_var.get()
+        df, col = (self.diseases_df, "Crop") if kind == "Crops" else (self.livestock_df, "Animal")
+        values = [] if df is None or col not in df.columns else sorted(str(v) for v in df[col].dropna().unique())
+        # The existing diseases file contains two milk-related entries.
+        if kind == "Crops":
+            values = [v for v in values if v != "Milk"]
+        elif self.diseases_df is not None and "Crop" in self.diseases_df.columns and "Milk" in set(self.diseases_df["Crop"].dropna()):
+            values = sorted(set(values + ["Milk"]))
+        self.health_subject_var.set("")
+        self.health_subject_box["values"] = values
 
     def ask_nigel_local(self):
         self.ask_result.delete("1.0", tk.END)
-        if self.diseases_df is None:
-            self.ask_result.insert(tk.END, "No data found: Diseases.csv is missing or unreadable.")
-            return
-        crop, query = self.ask_crop_var.get(), self.question_var.get()
-        if not query and not crop:
-            self.ask_result.insert(tk.END, "Type a symptom (e.g. 'yellow leaves') or choose a crop to see its common issues.")
-            return
-        matches = search_issues(self.diseases_df, "Crop", crop, query)
-        if not matches:
-            msg = ("No data found in our local list for that question.\nTry including a crop name "   "(e.g. 'maize', 'cassava') and a symptom (e.g. 'yellow leaves', 'rotting', 'worms'), "   "or click \"Ask AI Online\" for a wider search.")
-            self.ask_result.insert(tk.END, msg)
-            return
-        for r in matches:
-            self.ask_result.insert(tk.END,
-                f"[Local knowledge base]\nCrop: {r.Crop}\nIssue: {r.Issue}\nSymptom: {r.Symptom}\n"
-                f"Nigel says: {r.Nigel_Tip}\n _______________________________________\n")
+        kind, subject, query = self.health_type_var.get(), self.health_subject_var.get(), self.question_var.get()
+        if kind not in ("Crops", "Livestock"):
+            self.ask_result.insert(tk.END, "Please choose Crops or Livestock."); return
+        df, col = (self.diseases_df, "Crop") if kind == "Crops" or subject == "Milk" else (self.livestock_df, "Animal")
+        result = search_health_references(df, col, subject, query)
+        errors = {"data_error": "The local reference data is missing or incomplete. Contact the app maintainer.",
+                  "choose_subject": "Please select a crop or animal first.",
+                  "need_symptom": "Enter a symptom or condition, not just the crop or animal name.",
+                  "negated": "Describe signs that ARE present. This search cannot safely interpret negation such as 'no', 'not', or 'without'.",
+                  "no_match": "No local reference matched. This does not rule out illness or other problems. Consult a local agricultural extension officer or veterinarian. Report sudden animal deaths, rapid spread, mouth/foot blisters or severe breathing trouble promptly."}
+        if result["status"] != "ok":
+            self.ask_result.insert(tk.END, errors[result["status"]]); return
+        self.ask_result.insert(tk.END, "LOCAL REFERENCES ONLY - NOT A DIAGNOSIS. Partial word matches may be unrelated. Region is not used.\nConsult an agricultural extension officer for crops or a veterinarian for animals. Report sudden deaths, rapid spread, mouth/foot blisters or severe breathing problems promptly.\n\n")
+        for row, matched, missing in result["matches"]:
+            self.ask_result.insert(tk.END, f"Reference: {row.Issue}\nRecorded signs: {row.Symptom}\nMatched: {', '.join(matched)}\nNot matched: {', '.join(missing) if missing else 'none'}\n____________________________\n")
 
     def ask_nigel_ai(self):
-        query = self.question_var.get().strip()
-        crop = self.ask_crop_var.get()
-        if not query:
-            messagebox.showinfo("Type a question", "Enter the question before asking AI Online.")
-            return
+        kind, subject, query = self.health_type_var.get(), self.health_subject_var.get(), self.question_var.get().strip()
+        if kind not in ("Crops", "Livestock") or not subject or not query:
+            messagebox.showinfo("More information needed", "Select a category and subject, then enter a question."); return
         if not self.gemini_key:
             self.ask_result.delete("1.0", tk.END)
-            self.ask_result.insert(tk.END, "AI Online research needs a Gemini API key in the GEMINI_API_KEY environment variable. See README.md.")
+            self.ask_result.insert(tk.END, "AI Online requires a Gemini API key in GEMINI_API_KEY."); return
+        if not messagebox.askyesno("Send to Google?", "Your selected subject and question will be sent to Google's Gemini service for online research. Do not include personal or confidential information. Continue?"):
             return
         self.ask_result.delete("1.0", tk.END)
-        self.ask_result.insert(tk.END, "Asking Nigel's AI assistant and searching online, please wait...\n")
+        self.ask_result.insert(tk.END, "Asking online, please wait...\n")
         self.root.update_idletasks()
-
-        prompt = f"A smallholder farmer in Uganda is asking about their {crop or 'crop'}: {query}"
+        prompt = (f"A smallholder in Uganda asks about {subject} ({kind}): {query}\n"
+                  "Give general educational information only; do not claim a diagnosis or prescribe medicines, pesticides or dosages. "
+                  "Explain uncertainty, do not recommend destroying crops or animals without local expert confirmation, and suggest an agricultural extension officer or veterinarian. Flag urgent animal signs.")
         answer, sources = ai_client.ask_gemini_research(prompt, self.gemini_key, AI_TIMEOUT)
         self.ask_result.delete("1.0", tk.END)
         if answer:
-            text = f"[AI Online Research]\n{answer}\n"
+            text = "[AI ONLINE: UNVERIFIED, NOT A DIAGNOSIS]\n" + answer
             if sources:
-                text += "\nSources:\n" + "\n".join(f"- {s['title']}" for s in sources[:3])
+                text += "\nSources:\n" + "\n".join(f"- {s.get('title', 'Source')}: {s.get('url', '')}" for s in sources[:3])
             self.ask_result.insert(tk.END, text)
         else:
-            self.ask_result.insert(tk.END, "Could not reach the AI service. Check your internet connection and the GEMINI_API_KEY environment variable.")
+            self.ask_result.insert(tk.END, "Could not reach the AI service. Check the connection and API key.")
 
     def _build_photo_tab(self):
         frame = self.photo_tab
